@@ -39,7 +39,7 @@ export default function AdminTicketDetail() {
 
   return (
     <div>
-      <Link to="/admin/tickets" className="text-sm text-mist hover:text-maroon-600">Back to all tickets</Link>
+      <Link to="/admin/tickets" className="text-sm text-mist hover:text-accent">Back to all tickets</Link>
       <div className="mb-6 mt-2">
         <h1 className="text-2xl font-bold">{ticket.subject}</h1>
         <p className="mt-1 text-sm text-mist">{ticketCode(ticket.ticket_no)} · {ticket.category} · Submitted {fmtDate(ticket.created_at)}</p>
@@ -66,7 +66,7 @@ export default function AdminTicketDetail() {
               </select>
             </div>
             {saved && <p className="text-sm text-mist">{saved}</p>}
-            {error && <p className="text-sm text-maroon-600">{error}</p>}
+            {error && <p className="text-sm text-accent">{error}</p>}
           </div>
 
           <div className="panel p-5">

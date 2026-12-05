@@ -1,8 +1,8 @@
 const STATUS_STYLE = {
-  Open: 'bg-maroon-100 text-maroon-700',
-  'In Review': 'bg-ink text-white',
-  Resolved: 'border border-maroon-600 text-maroon-600 bg-white',
-  Closed: 'bg-gray-100 text-mist',
+  Open: 'bg-maroon-100 text-accent',
+  'In Review': 'bg-ink text-surface',
+  Resolved: 'border border-maroon-600 text-accent bg-surface',
+  Closed: 'bg-line text-mist',
 }
 
 export function StatusBadge({ status }) {
@@ -15,7 +15,7 @@ export function StatusBadge({ status }) {
 
 export function PriorityText({ priority }) {
   const strong = priority === 'High' || priority === 'Urgent'
-  return <span className={`text-sm ${strong ? 'font-semibold text-maroon-600' : 'text-mist'}`}>{priority}</span>
+  return <span className={`text-sm ${strong ? 'font-semibold text-accent' : 'text-mist'}`}>{priority}</span>
 }
 
 export function AnonymousTag() {

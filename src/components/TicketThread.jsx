@@ -60,7 +60,7 @@ export default function TicketThread({ ticket, viewer, locked, onChanged }) {
           </label>
           <textarea id="reply" rows={4} className="input" value={text}
             onChange={(e) => setText(e.target.value)} placeholder="Write your message…" />
-          {error && <p className="mt-2 text-sm text-maroon-600">{error}</p>}
+          {error && <p className="mt-2 text-sm text-accent">{error}</p>}
           <div className="mt-3 flex justify-end">
             <button className="btn-primary" disabled={busy || !text.trim()}>
               {busy ? 'Sending…' : 'Send reply'}

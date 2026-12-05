@@ -59,7 +59,7 @@ export default function NewTicket() {
           </span>
         </label>
 
-        {error && <p className="text-sm text-maroon-600">{error}</p>}
+        {error && <p className="text-sm text-accent">{error}</p>}
         <div className="flex justify-end gap-3">
           <button type="button" className="btn-ghost" onClick={() => navigate('/tickets')}>Cancel</button>
           <button className="btn-primary" disabled={busy || !f.category}>{busy ? 'Submitting…' : 'Submit ticket'}</button>

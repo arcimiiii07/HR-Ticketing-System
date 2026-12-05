@@ -3,7 +3,39 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-white text-ink font-sans antialiased; }
+  :root {
+    --page: 255 255 255;
+    --surface: 255 255 255;
+    --ink: 27 27 27;
+    --mist: 107 98 101;
+    --line: 232 223 224;
+    --accent: 126 31 45;
+    --maroon-50: 250 243 243;
+    --maroon-100: 243 228 229;
+    --maroon-200: 230 198 201;
+    --maroon-500: 154 42 56;
+    --maroon-600: 126 31 45;
+    --maroon-700: 101 24 36;
+    --maroon-800: 78 18 28;
+  }
+  .dark {
+    color-scheme: dark;
+    --page: 19 15 16;
+    --surface: 30 24 25;
+    --ink: 242 235 236;
+    --mist: 168 157 160;
+    --line: 58 47 49;
+    --accent: 229 140 151;
+    --maroon-50: 42 21 25;
+    --maroon-100: 58 28 33;
+    --maroon-200: 90 40 48;
+    --maroon-500: 200 80 92;
+    --maroon-600: 184 67 79;
+    --maroon-700: 160 55 66;
+    --maroon-800: 130 40 50;
+  }
+
+  body { @apply bg-page text-ink font-sans antialiased; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-maroon-600; }
 }
 
@@ -11,7 +43,7 @@
   .btn { @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
   .btn-primary { @apply btn bg-maroon-600 text-white hover:bg-maroon-700; }
   .btn-ghost { @apply btn border border-line text-ink hover:bg-maroon-50; }
-  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm placeholder:text-mist/70 focus:border-maroon-600 focus:outline-none focus:ring-1 focus:ring-maroon-600; }
+  .input { @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm placeholder:text-mist/70 focus:border-maroon-600 focus:outline-none focus:ring-1 focus:ring-maroon-600; }
   .label { @apply mb-1 block text-sm font-medium; }
-  .panel { @apply rounded-lg border border-line bg-white; }
+  .panel { @apply rounded-lg border border-line bg-surface; }
 }

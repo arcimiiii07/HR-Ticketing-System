@@ -7,7 +7,7 @@ import { AnonymousTag, PriorityText, StatusBadge } from '../../components/Badges
 function Stat({ label, value, to }) {
   return (
     <Link to={to} className="panel block p-4 hover:bg-maroon-50">
-      <p className="text-3xl font-bold text-maroon-600">{value}</p>
+      <p className="text-3xl font-bold text-accent">{value}</p>
       <p className="text-sm text-mist">{label}</p>
     </Link>
   )
@@ -24,7 +24,7 @@ export default function Dashboard() {
     })
   }, [])
 
-  if (error) return <p className="text-sm text-maroon-600">{error}</p>
+  if (error) return <p className="text-sm text-accent">{error}</p>
   if (!tickets) return <p className="text-sm text-mist">Loading…</p>
 
   const count = (fn) => tickets.filter(fn).length

@@ -23,7 +23,7 @@ export default function TicketDetail() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link to="/tickets" className="text-sm text-mist hover:text-maroon-600">Back to my tickets</Link>
+      <Link to="/tickets" className="text-sm text-mist hover:text-accent">Back to my tickets</Link>
       <div className="mb-6 mt-2">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold">{ticket.subject}</h1>

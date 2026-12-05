@@ -73,7 +73,7 @@ export default function AdminTickets() {
         )}
       </div>
 
-      {error && <p className="text-sm text-maroon-600">{error}</p>}
+      {error && <p className="text-sm text-accent">{error}</p>}
       {tickets && shown.length === 0 && (
         <div className="panel p-10 text-center text-sm text-mist">No tickets match these filters.</div>
       )}
@@ -92,7 +92,7 @@ export default function AdminTickets() {
                 <tr key={t.id} className="hover:bg-maroon-50">
                   <td className="px-4 py-3 text-mist">{ticketCode(t.ticket_no)}</td>
                   <td className="max-w-xs px-4 py-3">
-                    <Link to={`/admin/tickets/${t.id}`} className="block truncate font-semibold hover:text-maroon-600">{t.subject}</Link>
+                    <Link to={`/admin/tickets/${t.id}`} className="block truncate font-semibold hover:text-accent">{t.subject}</Link>
                     <span className="block truncate text-xs text-mist">{t.category}</span>
                   </td>
                   <td className="px-4 py-3">{t.is_anonymous ? <AnonymousTag /> : t.submitter_name || t.submitter_email}</td>
