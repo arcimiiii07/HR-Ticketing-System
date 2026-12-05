@@ -9,8 +9,6 @@ React + Vite + Tailwind frontend, Supabase (Auth, Postgres, RLS) backend, deploy
 3. **Authentication > Providers > Email**: turn **off** "Confirm email" if you want employees to sign in right after registering (otherwise they must confirm via email first).
 4. **Project Settings > API**: copy the Project URL and the `anon` public key.
 
-Preset admin: `arcimiiii07@gmail.com` / `Arcimi0607*` (change the password after first login).
-
 ## 2. Run locally
 ```bash
 npm install
