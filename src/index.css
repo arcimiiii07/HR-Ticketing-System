@@ -20,19 +20,19 @@
   }
   .dark {
     color-scheme: dark;
-    --page: 19 15 16;
-    --surface: 30 24 25;
-    --ink: 242 235 236;
-    --mist: 168 157 160;
-    --line: 58 47 49;
-    --accent: 229 140 151;
-    --maroon-50: 42 21 25;
-    --maroon-100: 58 28 33;
-    --maroon-200: 90 40 48;
-    --maroon-500: 200 80 92;
-    --maroon-600: 184 67 79;
-    --maroon-700: 160 55 66;
-    --maroon-800: 130 40 50;
+    --page: 15 17 21;
+    --surface: 24 27 33;
+    --ink: 241 243 245;
+    --mist: 154 162 174;
+    --line: 46 51 61;
+    --accent: 138 173 244;
+    --maroon-50: 29 35 48;
+    --maroon-100: 36 46 66;
+    --maroon-200: 53 69 98;
+    --maroon-500: 96 132 224;
+    --maroon-600: 59 102 212;
+    --maroon-700: 47 85 186;
+    --maroon-800: 38 69 153;
   }
 
   body { @apply bg-page text-ink font-sans antialiased; }

@@ -28,7 +28,7 @@ export default function Layout({ children }) {
             <span className="hidden max-w-[200px] truncate text-mist md:block">
               {profile?.full_name || profile?.email}{isAdmin && ' (Admin)'}
             </span>
-            <ThemeToggle className="px-2.5 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm" />
+            <ThemeToggle className="h-8 w-8 p-0 sm:h-9 sm:w-9" />
             <button
               className="btn-ghost whitespace-nowrap px-2.5 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm"
               onClick={async () => { await signOut(); navigate('/login') }}
