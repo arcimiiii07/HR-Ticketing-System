@@ -1,15 +1,17 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import ThemeToggle from '../components/ThemeToggle'
 
 export default function Login() {
-  const { signIn } = useAuth()
+  const { session, profile, profileError, loading, signIn } = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+
+  if (!loading && session && profile) return <Navigate to="/" replace />
 
   const submit = async (e) => {
     e.preventDefault()
@@ -21,11 +23,11 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-maroon-50/40 px-4">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-maroon-50/40 px-4 py-6">
       <div className="w-full max-w-sm">
         <div className="mb-2 flex justify-end"><ThemeToggle /></div>
-        <img src="/logo.png" alt="MiCare" className="mx-auto mb-4 h-24 w-auto rounded-lg dark:bg-white dark:p-2" />
-        <form onSubmit={submit} className="panel space-y-4 p-6">
+        <img src="/logo.png" alt="MiCare" className="mx-auto mb-4 h-20 w-auto rounded-lg dark:bg-white dark:p-2 sm:h-24" />
+        <form onSubmit={submit} className="panel space-y-4 p-5 sm:p-6">
           <div>
             <h1 className="text-lg font-bold">Sign in</h1>
             <p className="text-sm text-mist">Submit and track your workplace concerns.</p>
@@ -40,7 +42,9 @@ export default function Login() {
             <input id="password" type="password" required className="input" value={password}
               onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </div>
-          {error && <p className="text-sm text-accent">{error}</p>}
+          {(error || (!loading && session && !profile && profileError)) && (
+            <p className="text-sm text-accent">{error || profileError}</p>
+          )}
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
           <p className="text-center text-sm text-mist">
             New employee? <Link to="/register" className="font-semibold text-accent hover:underline">Create an account</Link>

@@ -41,7 +41,7 @@ export default function AdminTicketDetail() {
     <div>
       <Link to="/admin/tickets" className="text-sm text-mist hover:text-accent">Back to all tickets</Link>
       <div className="mb-6 mt-2">
-        <h1 className="text-2xl font-bold">{ticket.subject}</h1>
+        <h1 className="break-words text-xl font-bold sm:text-2xl">{ticket.subject}</h1>
         <p className="mt-1 text-sm text-mist">{ticketCode(ticket.ticket_no)} · {ticket.category} · Submitted {fmtDate(ticket.created_at)}</p>
       </div>
 
@@ -51,7 +51,7 @@ export default function AdminTicketDetail() {
         </div>
 
         <aside className="space-y-4 lg:self-start">
-          <div className="panel space-y-4 p-5">
+          <div className="panel space-y-4 p-4 sm:p-5">
             <h2 className="font-semibold">Review</h2>
             <div>
               <label className="label" htmlFor="status">Status</label>
@@ -69,7 +69,7 @@ export default function AdminTicketDetail() {
             {error && <p className="text-sm text-accent">{error}</p>}
           </div>
 
-          <div className="panel p-5">
+          <div className="panel p-4 sm:p-5">
             <h2 className="mb-3 font-semibold">Submitted by</h2>
             {ticket.is_anonymous ? (
               <div className="space-y-2 text-sm">

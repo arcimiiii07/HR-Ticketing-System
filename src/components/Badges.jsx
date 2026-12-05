@@ -15,9 +15,9 @@ export function StatusBadge({ status }) {
 
 export function PriorityText({ priority }) {
   const strong = priority === 'High' || priority === 'Urgent'
-  return <span className={`text-sm ${strong ? 'font-semibold text-accent' : 'text-mist'}`}>{priority}</span>
+  return <span className={`whitespace-nowrap text-sm ${strong ? 'font-semibold text-accent' : 'text-mist'}`}>{priority}</span>
 }
 
 export function AnonymousTag() {
-  return <span className="rounded border border-ink px-1.5 py-0.5 text-xs font-medium">Anonymous</span>
+  return <span className="inline-block whitespace-nowrap rounded border border-ink px-1.5 py-0.5 text-xs font-medium">Anonymous</span>
 }

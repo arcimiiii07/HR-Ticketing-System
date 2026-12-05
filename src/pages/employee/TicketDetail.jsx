@@ -25,8 +25,8 @@ export default function TicketDetail() {
     <div className="mx-auto max-w-3xl">
       <Link to="/tickets" className="text-sm text-mist hover:text-accent">Back to my tickets</Link>
       <div className="mb-6 mt-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold">{ticket.subject}</h1>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <h1 className="break-words text-xl font-bold sm:text-2xl">{ticket.subject}</h1>
           <StatusBadge status={ticket.status} />
           {ticket.is_anonymous && <AnonymousTag />}
         </div>

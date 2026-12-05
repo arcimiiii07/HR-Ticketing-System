@@ -6,33 +6,88 @@ export const useAuth = () => useContext(AuthContext)
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
-  const [profile, setProfile] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [authReady, setAuthReady] = useState(false)
+  const [profileState, setProfileState] = useState({ userId: null, data: null, error: null })
 
   useEffect(() => {
+    let active = true
     supabase.auth.getSession().then(({ data }) => {
+      if (!active) return
       setSession(data.session)
-      if (!data.session) setLoading(false)
+      setAuthReady(true)
     })
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
-    return () => data.subscription.unsubscribe()
+    const { data } = supabase.auth.onAuthStateChange((_event, s) => {
+      setSession(s)
+      setAuthReady(true)
+    })
+    return () => {
+      active = false
+      data.subscription.unsubscribe()
+    }
   }, [])
 
-  const userId = session?.user?.id
+  const userId = session?.user?.id ?? null
+
   useEffect(() => {
-    if (!userId) { setProfile(null); return }
-    setLoading(true)
-    supabase.from('profiles').select('*').eq('id', userId).single()
-      .then(({ data }) => { setProfile(data); setLoading(false) })
+    if (!userId) {
+      setProfileState({ userId: null, data: null, error: null })
+      return
+    }
+    let active = true
+    supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .single()
+      .then(
+        ({ data, error }) => {
+          if (!active) return
+          setProfileState({ userId, data: data ?? null, error: error?.message ?? null })
+        },
+        (err) => {
+          if (!active) return
+          setProfileState({ userId, data: null, error: err?.message || 'Failed to load profile.' })
+        }
+      )
+    return () => {
+      active = false
+    }
   }, [userId])
 
-  const signIn = (email, password) => supabase.auth.signInWithPassword({ email, password })
-  const signUp = (email, password, fullName, department) =>
-    supabase.auth.signUp({ email, password, options: { data: { full_name: fullName, department } } })
-  const signOut = () => supabase.auth.signOut()
+  const profile = profileState.userId === userId ? profileState.data : null
+  const profileError = profileState.userId === userId ? profileState.error : null
+  const loading = !authReady || (Boolean(userId) && profileState.userId !== userId)
+
+  const signIn = async (email, password) => {
+    const res = await supabase.auth.signInWithPassword({ email, password })
+    if (res.data?.session) {
+      setSession(res.data.session)
+      setAuthReady(true)
+    }
+    return res
+  }
+
+  const signUp = async (email, password, fullName, department) => {
+    const res = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName, department } },
+    })
+    if (res.data?.session) {
+      setSession(res.data.session)
+      setAuthReady(true)
+    }
+    return res
+  }
+
+  const signOut = async () => {
+    await supabase.auth.signOut()
+    setSession(null)
+    setProfileState({ userId: null, data: null, error: null })
+  }
 
   return (
-    <AuthContext.Provider value={{ session, profile, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ session, profile, profileError, loading, signIn, signUp, signOut }}>
       {children}
     </AuthContext.Provider>
   )

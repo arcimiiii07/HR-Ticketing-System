@@ -34,27 +34,27 @@ export default function TicketThread({ ticket, viewer, locked, onChanged }) {
 
   return (
     <div className="space-y-4">
-      <div className="panel p-5">
+      <div className="panel p-4 sm:p-5">
         <p className="mb-2 text-xs text-mist">Original concern · {fmtDateTime(ticket.created_at)}</p>
-        <p className="whitespace-pre-wrap text-sm leading-relaxed">{ticket.description}</p>
+        <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{ticket.description}</p>
       </div>
 
       {replies.map((r) => (
         <div
           key={r.id}
-          className={`panel p-5 ${r.sender_role === 'admin' ? 'border-l-4 border-l-maroon-600' : ''}`}
+          className={`panel p-4 sm:p-5 ${r.sender_role === 'admin' ? 'border-l-4 border-l-maroon-600' : ''}`}
         >
           <p className="mb-2 text-xs text-mist">
             <span className="font-semibold text-ink">{who(r.sender_role)}</span> · {fmtDateTime(r.created_at)}
           </p>
-          <p className="whitespace-pre-wrap text-sm leading-relaxed">{r.message}</p>
+          <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{r.message}</p>
         </div>
       ))}
 
       {locked ? (
         <p className="text-sm text-mist">This ticket is closed and can no longer receive replies.</p>
       ) : (
-        <form onSubmit={send} className="panel p-5">
+        <form onSubmit={send} className="panel p-4 sm:p-5">
           <label htmlFor="reply" className="label">
             {viewer === 'admin' ? 'Reply to employee' : 'Add a message'}
           </label>
@@ -62,7 +62,7 @@ export default function TicketThread({ ticket, viewer, locked, onChanged }) {
             onChange={(e) => setText(e.target.value)} placeholder="Write your message…" />
           {error && <p className="mt-2 text-sm text-accent">{error}</p>}
           <div className="mt-3 flex justify-end">
-            <button className="btn-primary" disabled={busy || !text.trim()}>
+            <button className="btn-primary w-full sm:w-auto" disabled={busy || !text.trim()}>
               {busy ? 'Sending…' : 'Send reply'}
             </button>
           </div>

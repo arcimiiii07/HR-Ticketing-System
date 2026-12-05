@@ -24,10 +24,10 @@ export default function NewTicket() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-1 text-2xl font-bold">New ticket</h1>
+      <h1 className="mb-1 text-xl font-bold sm:text-2xl">New ticket</h1>
       <p className="mb-6 text-sm text-mist">Tell HR what is on your mind. Choose the category that fits best.</p>
 
-      <form onSubmit={submit} className="panel space-y-5 p-6">
+      <form onSubmit={submit} className="panel space-y-5 p-4 sm:p-6">
         <div>
           <label className="label" htmlFor="cat">Category</label>
           <select id="cat" required className="input" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>
@@ -60,7 +60,7 @@ export default function NewTicket() {
         </label>
 
         {error && <p className="text-sm text-accent">{error}</p>}
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
           <button type="button" className="btn-ghost" onClick={() => navigate('/tickets')}>Cancel</button>
           <button className="btn-primary" disabled={busy || !f.category}>{busy ? 'Submitting…' : 'Submit ticket'}</button>
         </div>

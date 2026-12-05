@@ -4,10 +4,10 @@ import { supabase } from '../../lib/supabase'
 import { CATEGORIES, STATUSES, fmtDate, ticketCode } from '../../lib/constants'
 import { AnonymousTag, PriorityText, StatusBadge } from '../../components/Badges'
 
-function Stat({ label, value, to }) {
+function Stat({ label, value, to, className = '' }) {
   return (
-    <Link to={to} className="panel block p-4 hover:bg-maroon-50">
-      <p className="text-3xl font-bold text-accent">{value}</p>
+    <Link to={to} className={`panel block p-4 hover:bg-maroon-50 ${className}`}>
+      <p className="text-2xl font-bold text-accent sm:text-3xl">{value}</p>
       <p className="text-sm text-mist">{label}</p>
     </Link>
   )
@@ -40,12 +40,12 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <h1 className="text-xl font-bold sm:text-2xl">Dashboard</h1>
         <p className="text-sm text-mist">Overview of employee concerns.</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-        <Stat label="Total tickets" value={tickets.length} to="/admin/tickets" />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-5">
+        <Stat label="Total tickets" value={tickets.length} to="/admin/tickets" className="col-span-2 md:col-span-1" />
         {STATUSES.slice(0, 3).map((s) => (
           <Stat key={s} label={s} value={count((t) => t.status === s)} to={`/admin/tickets?status=${encodeURIComponent(s)}`} />
         ))}
@@ -53,21 +53,23 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <section className="panel p-5 lg:col-span-3">
+        <section className="panel p-4 sm:p-5 lg:col-span-3">
           <h2 className="mb-4 font-semibold">Needs attention</h2>
           {attention.length === 0 ? (
             <p className="text-sm text-mist">No open tickets waiting. Nice work.</p>
           ) : (
             <div className="divide-y divide-line">
               {attention.map((t) => (
-                <Link key={t.id} to={`/admin/tickets/${t.id}`} className="flex items-center gap-3 py-3 hover:bg-maroon-50">
+                <Link key={t.id} to={`/admin/tickets/${t.id}`} className="flex flex-col gap-2 py-3 hover:bg-maroon-50 sm:flex-row sm:items-center sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">{t.subject}</p>
+                    <p className="break-words text-sm font-semibold sm:truncate">{t.subject}</p>
                     <p className="text-xs text-mist">{ticketCode(t.ticket_no)} · {t.category} · {fmtDate(t.created_at)}</p>
                   </div>
-                  {t.is_anonymous && <AnonymousTag />}
-                  <PriorityText priority={t.priority} />
-                  <StatusBadge status={t.status} />
+                  <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:gap-3">
+                    {t.is_anonymous && <AnonymousTag />}
+                    <PriorityText priority={t.priority} />
+                    <span className="ml-auto sm:ml-0"><StatusBadge status={t.status} /></span>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -75,7 +77,7 @@ export default function Dashboard() {
           <p className="mt-4 text-xs text-mist">{count(active)} tickets are still active.</p>
         </section>
 
-        <section className="panel p-5 lg:col-span-2">
+        <section className="panel p-4 sm:p-5 lg:col-span-2">
           <h2 className="mb-4 font-semibold">Tickets by category</h2>
           <div className="space-y-3">
             {byCategory.map(({ c, n }) => (

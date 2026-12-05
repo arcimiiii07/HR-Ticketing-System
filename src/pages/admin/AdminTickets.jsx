@@ -44,11 +44,11 @@ export default function AdminTickets() {
 
   return (
     <div>
-      <h1 className="mb-1 text-2xl font-bold">All tickets</h1>
+      <h1 className="mb-1 text-xl font-bold sm:text-2xl">All tickets</h1>
       <p className="mb-5 text-sm text-mist">{tickets ? `${shown.length} of ${tickets.length} tickets` : 'Loading…'}</p>
 
       <div className="panel mb-5 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6">
-        <input className="input lg:col-span-2" placeholder="Search subject, details, ticket no." value={q}
+        <input className="input sm:col-span-2 lg:col-span-2" placeholder="Search subject, details, ticket no." value={q}
           onChange={(e) => setParam('q', e.target.value)} aria-label="Search" />
         <select className="input" value={status} onChange={(e) => setParam('status', e.target.value)} aria-label="Status">
           <option value="">All statuses</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}
@@ -78,31 +78,57 @@ export default function AdminTickets() {
         <div className="panel p-10 text-center text-sm text-mist">No tickets match these filters.</div>
       )}
       {shown.length > 0 && (
-        <div className="panel overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line bg-maroon-50 text-mist">
-              <tr>
-                {['Ticket', 'Subject', 'Submitted by', 'Priority', 'Status', 'Date'].map((h) => (
-                  <th key={h} className="px-4 py-3 font-medium">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {shown.map((t) => (
-                <tr key={t.id} className="hover:bg-maroon-50">
-                  <td className="px-4 py-3 text-mist">{ticketCode(t.ticket_no)}</td>
-                  <td className="max-w-xs px-4 py-3">
-                    <Link to={`/admin/tickets/${t.id}`} className="block truncate font-semibold hover:text-accent">{t.subject}</Link>
-                    <span className="block truncate text-xs text-mist">{t.category}</span>
-                  </td>
-                  <td className="px-4 py-3">{t.is_anonymous ? <AnonymousTag /> : t.submitter_name || t.submitter_email}</td>
-                  <td className="px-4 py-3"><PriorityText priority={t.priority} /></td>
-                  <td className="px-4 py-3"><StatusBadge status={t.status} /></td>
-                  <td className="whitespace-nowrap px-4 py-3 text-mist">{fmtDate(t.created_at)}</td>
+        <div className="panel">
+          <div className="divide-y divide-line md:hidden">
+            {shown.map((t) => (
+              <Link key={t.id} to={`/admin/tickets/${t.id}`} className="flex flex-col gap-2 p-4 hover:bg-maroon-50">
+                <div className="flex items-center justify-between gap-2 text-xs text-mist">
+                  <span className="font-medium">{ticketCode(t.ticket_no)}</span>
+                  <span>{fmtDate(t.created_at)}</span>
+                </div>
+                <div className="min-w-0">
+                  <p className="break-words font-semibold">{t.subject}</p>
+                  <p className="text-sm text-mist">{t.category}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {t.is_anonymous ? (
+                    <AnonymousTag />
+                  ) : (
+                    <span className="truncate text-xs text-mist">{t.submitter_name || t.submitter_email}</span>
+                  )}
+                  <PriorityText priority={t.priority} />
+                  <span className="ml-auto"><StatusBadge status={t.status} /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-line bg-maroon-50 text-mist">
+                <tr>
+                  {['Ticket', 'Subject', 'Submitted by', 'Priority', 'Status', 'Date'].map((h) => (
+                    <th key={h} className="px-4 py-3 font-medium">{h}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {shown.map((t) => (
+                  <tr key={t.id} className="hover:bg-maroon-50">
+                    <td className="whitespace-nowrap px-4 py-3 text-mist">{ticketCode(t.ticket_no)}</td>
+                    <td className="max-w-xs px-4 py-3">
+                      <Link to={`/admin/tickets/${t.id}`} className="block truncate font-semibold hover:text-accent">{t.subject}</Link>
+                      <span className="block truncate text-xs text-mist">{t.category}</span>
+                    </td>
+                    <td className="px-4 py-3">{t.is_anonymous ? <AnonymousTag /> : t.submitter_name || t.submitter_email}</td>
+                    <td className="px-4 py-3"><PriorityText priority={t.priority} /></td>
+                    <td className="px-4 py-3"><StatusBadge status={t.status} /></td>
+                    <td className="whitespace-nowrap px-4 py-3 text-mist">{fmtDate(t.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
