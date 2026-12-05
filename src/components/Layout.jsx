@@ -1,6 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import ThemeToggle from './ThemeToggle'
 
 export default function Layout({ children }) {
   const { profile, signOut } = useAuth()
@@ -28,7 +27,6 @@ export default function Layout({ children }) {
             <span className="hidden max-w-[200px] truncate text-mist md:block">
               {profile?.full_name || profile?.email}{isAdmin && ' (Admin)'}
             </span>
-            <ThemeToggle className="h-8 w-8 p-0 sm:h-9 sm:w-9" />
             <button
               className="btn-ghost whitespace-nowrap px-2.5 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm"
               onClick={async () => { await signOut(); navigate('/login') }}
@@ -43,7 +41,7 @@ export default function Layout({ children }) {
           ))}
         </nav>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-5 sm:py-8">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-5 sm:pb-16 sm:pt-8">{children}</main>
     </div>
   )
 }

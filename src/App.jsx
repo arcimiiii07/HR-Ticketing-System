@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Layout from './components/Layout'
+import ThemeToggle from './components/ThemeToggle'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import MyTickets from './pages/employee/MyTickets'
@@ -27,20 +28,23 @@ function Home() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+    <>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-      <Route path="/tickets" element={<Protected role="employee"><MyTickets /></Protected>} />
-      <Route path="/tickets/new" element={<Protected role="employee"><NewTicket /></Protected>} />
-      <Route path="/tickets/:id" element={<Protected role="employee"><TicketDetail /></Protected>} />
+        <Route path="/tickets" element={<Protected role="employee"><MyTickets /></Protected>} />
+        <Route path="/tickets/new" element={<Protected role="employee"><NewTicket /></Protected>} />
+        <Route path="/tickets/:id" element={<Protected role="employee"><TicketDetail /></Protected>} />
 
-      <Route path="/admin" element={<Protected role="admin"><Dashboard /></Protected>} />
-      <Route path="/admin/tickets" element={<Protected role="admin"><AdminTickets /></Protected>} />
-      <Route path="/admin/tickets/:id" element={<Protected role="admin"><AdminTicketDetail /></Protected>} />
+        <Route path="/admin" element={<Protected role="admin"><Dashboard /></Protected>} />
+        <Route path="/admin/tickets" element={<Protected role="admin"><AdminTickets /></Protected>} />
+        <Route path="/admin/tickets/:id" element={<Protected role="admin"><AdminTicketDetail /></Protected>} />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <ThemeToggle className="fixed bottom-4 right-4 z-50 h-10 w-10 rounded-full bg-surface p-0 shadow-md sm:bottom-6 sm:right-6" />
+    </>
   )
 }
