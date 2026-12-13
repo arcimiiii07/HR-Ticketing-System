@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function Login() {
   const { session, profile, profileError, loading, signIn } = useAuth()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('')
+  const location = useLocation()
+  const [email, setEmail] = useState(() => location.state?.email || '')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -22,7 +23,7 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-maroon-50/40 px-4 py-6">
+    <div className="flex min-h-[100dvh] items-center justify-center px-4 py-6">
       <div className="w-full max-w-sm">
         <img src="/logo.png" alt="MiCare" className="mx-auto mb-4 h-20 w-auto rounded-lg dark:bg-white dark:p-2 sm:h-24" />
         <form onSubmit={submit} className="panel space-y-4 p-5 sm:p-6">

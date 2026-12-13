@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 
 const AuthContext = createContext(null)
@@ -8,6 +8,7 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [authReady, setAuthReady] = useState(false)
   const [profileState, setProfileState] = useState({ userId: null, data: null, error: null })
+  const suppressSessionRef = useRef(false)
 
   useEffect(() => {
     let active = true
@@ -17,6 +18,7 @@ export function AuthProvider({ children }) {
       setAuthReady(true)
     })
     const { data } = supabase.auth.onAuthStateChange((_event, s) => {
+      if (suppressSessionRef.current) return
       setSession(s)
       setAuthReady(true)
     })
@@ -68,16 +70,20 @@ export function AuthProvider({ children }) {
   }
 
   const signUp = async (email, password, fullName, department) => {
-    const res = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name: fullName, department } },
-    })
-    if (res.data?.session) {
-      setSession(res.data.session)
-      setAuthReady(true)
+    suppressSessionRef.current = true
+    try {
+      const res = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName, department } },
+      })
+      if (res.data?.session) {
+        await supabase.auth.signOut()
+      }
+      return res
+    } finally {
+      suppressSessionRef.current = false
     }
-    return res
   }
 
   const signOut = async () => {

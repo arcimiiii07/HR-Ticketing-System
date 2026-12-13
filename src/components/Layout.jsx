@@ -14,7 +14,7 @@ export default function Layout({ children }) {
     `whitespace-nowrap border-b-2 py-2.5 text-sm font-medium sm:py-5 ${isActive ? 'border-maroon-600 text-accent' : 'border-transparent text-mist hover:text-ink'}`
 
   return (
-    <div className="min-h-[100dvh] bg-maroon-50/40">
+    <div className="min-h-[100dvh]">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:gap-8 sm:py-0">
           <img src="/logo.png" alt="MiCare" className="h-9 w-auto shrink-0 rounded-md dark:bg-white dark:px-2 sm:h-12" />

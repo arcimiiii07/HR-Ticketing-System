@@ -28,7 +28,7 @@ function Home() {
 
 export default function App() {
   return (
-    <>
+    <div className="min-h-[100dvh] bg-maroon-50/40">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
@@ -45,6 +45,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ThemeToggle className="fixed bottom-4 right-4 z-50 h-10 w-10 rounded-full bg-surface p-0 shadow-md sm:bottom-6 sm:right-6" />
-    </>
+    </div>
   )
 }
